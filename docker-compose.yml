@@ -82,7 +82,7 @@ services:
       kafka: { condition: service_healthy }
 
   connect:
-    image: quay.io/debezium/connect:3.7
+    image: quay.io/debezium/connect:3.8
     environment:
       BOOTSTRAP_SERVERS: kafka:9092
       GROUP_ID: ledger-connect
@@ -106,7 +106,7 @@ services:
       roles: { condition: service_completed_successfully }
 
   connect-register:
-    image: quay.io/debezium/connect:3.7
+    image: quay.io/debezium/connect:3.8
     entrypoint: ["python3", "/local/enregistrer_connecteur.py", "http://connect:8083", "ledger-outbox",
                  "/debezium/ledger-outbox.json", "/local/debezium-local.json"]
     volumes:
